@@ -1,0 +1,222 @@
+--- floor division, N=1000
+Mismatch at i=768: got 0.000000, expected 2.804000
+GPU: NVIDIA B200
+N=1000 threadsPerBlock=256 numBlocks=3
+FAIL N=1000
+exit=1
+--- floor division, N=255
+CUDA error on line 124: cudaGetLastError()
+  invalid argument
+GPU: NVIDIA B200
+N=255 threadsPerBlock=256 numBlocks=0
+exit=1
+--- no guard, N=1000
+GPU: NVIDIA B200
+N=1000 threadsPerBlock=256 numBlocks=4
+PASS N=1000
+exit=0
+--- no guard, N=1000, memcheck
+========= COMPUTE-SANITIZER
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (232,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fa0 is out of bounds
+=========     and is 1 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (233,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fa4 is out of bounds
+=========     and is 5 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (234,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fa8 is out of bounds
+=========     and is 9 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (235,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fac is out of bounds
+=========     and is 13 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (236,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fb0 is out of bounds
+=========     and is 17 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (237,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fb4 is out of bounds
+=========     and is 21 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (238,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fb8 is out of bounds
+=========     and is 25 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (239,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fbc is out of bounds
+=========     and is 29 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (240,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fc0 is out of bounds
+=========     and is 33 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (241,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fc4 is out of bounds
+=========     and is 37 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (242,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fc8 is out of bounds
+=========     and is 41 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (243,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fcc is out of bounds
+=========     and is 45 bytes after the nearest allocation at 0x14798e400000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (244,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fd0 is out of bounds
+=========     and is 48 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (245,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fd4 is out of bounds
+=========     and is 44 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (246,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fd8 is out of bounds
+=========     and is 40 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (247,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fdc is out of bounds
+=========     and is 36 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (248,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fe0 is out of bounds
+=========     and is 32 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (249,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fe4 is out of bounds
+=========     and is 28 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (250,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fe8 is out of bounds
+=========     and is 24 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (251,0,0) in block (3,0,0)
+=========     Access to 0x14798e400fec is out of bounds
+=========     and is 20 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (252,0,0) in block (3,0,0)
+=========     Access to 0x14798e400ff0 is out of bounds
+=========     and is 16 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (253,0,0) in block (3,0,0)
+=========     Access to 0x14798e400ff4 is out of bounds
+=========     and is 12 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (254,0,0) in block (3,0,0)
+=========     Access to 0x14798e400ff8 is out of bounds
+=========     and is 8 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Invalid __global__ read of size 4 bytes
+=========     at vecadd_kernel(const float *, const float *, float *, int)+0x370 in bug_no_guard.cu:67
+=========     by thread (255,0,0) in block (3,0,0)
+=========     Access to 0x14798e400ffc is out of bounds
+=========     and is 4 bytes before the nearest allocation at 0x14798e401000 of size 4,000 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: main in bug_no_guard.cu:119 [0x5352] in bug_no_guard
+========= 
+========= Program hit cudaErrorLaunchFailure (error 719) due to "unspecified launch failure" on CUDA API call to cudaDeviceSynchronize.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: main in bug_no_guard.cu:125 [0x536d] in bug_no_guard
+========= 
+CUDA error on line 125: cudaDeviceSynchronize()
+  unspecified launch failure
+GPU: NVIDIA B200
+N=1000 threadsPerBlock=256 numBlocks=4
+========= Target application returned an error
+========= ERROR SUMMARY: 25 errors
+exit=1

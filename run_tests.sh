@@ -1,6 +1,15 @@
 #!/bin/bash
-# Runs the Lab 1 correctness cases, Compute Sanitizer, and timing on a GPU node.
-# Writes logs to logs/. Run inside a GPU allocation after `module load cuda/13.0.2`.
+# University of Florida
+# Author: Bohdan Purtell
+# Course: EEL4930, Intro to HPC / GPU Computing, Lab 1
+# Module: "run_tests.sh"
+# Runs every Lab 1 correctness case, Compute Sanitizer and timing; logs to [logs/].
+#
+# AI-ASSISTED: this test runner was written with an AI coding assistant to
+# streamline running every required test case in one go. Verified by running
+# it on a HiPerGator B200 node; output is in logs/.
+#
+# Run inside a GPU allocation after `module load cuda/13.0.2`.
 set -u
 cd "$(dirname "$0")"
 mkdir -p logs
@@ -22,7 +31,7 @@ for n in 1 255 256 257 1000 "$LARGE_N"; do
     echo
 done
 
-echo "== Invalid input (expect usage error, exit 2) =="
+echo "== Invalid input (expect usage error, exit 1) =="
 ./vector_add 0 0; echo "exit=$?"
 echo
 

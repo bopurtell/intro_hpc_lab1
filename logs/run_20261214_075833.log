@@ -1,61 +1,61 @@
 == Environment ==
-Mon Dec 14 07:01:21 AM EST 2026
-c0900a-s25.ufhpc
+Mon Dec 14 07:58:33 AM EST 2026
+c0903a-s25.ufhpc
 name, driver_version, compute_cap, memory.total [MiB]
 NVIDIA B200, 580.178.04, 10.0, 183359 MiB
 Cuda compilation tools, release 13.0, V13.0.88
 Build cuda_13.0.r13.0/compiler.36424714_0
 
 == Correctness (256 threads/block) ==
-GPU: NVIDIA B200 (sm_100)
+GPU: NVIDIA B200
 N=1 threadsPerBlock=256 numBlocks=1
 PASS N=1
 
-GPU: NVIDIA B200 (sm_100)
+GPU: NVIDIA B200
 N=255 threadsPerBlock=256 numBlocks=1
 PASS N=255
 
-GPU: NVIDIA B200 (sm_100)
+GPU: NVIDIA B200
 N=256 threadsPerBlock=256 numBlocks=1
 PASS N=256
 
-GPU: NVIDIA B200 (sm_100)
+GPU: NVIDIA B200
 N=257 threadsPerBlock=256 numBlocks=2
 PASS N=257
 
-GPU: NVIDIA B200 (sm_100)
+GPU: NVIDIA B200
 N=1000 threadsPerBlock=256 numBlocks=4
 PASS N=1000
 
-GPU: NVIDIA B200 (sm_100)
+GPU: NVIDIA B200
 N=100000003 threadsPerBlock=256 numBlocks=390626
 PASS N=100000003
 
-== Invalid input (expect usage error, exit 2) ==
-usage: ./vector_add N [reps]   (1 <= N <= 1e9, reps >= 0)
-exit=2
+== Invalid input (expect usage error, exit 1) ==
+usage: ./vector_add N [reps]  (N must be positive)
+exit=1
 
 == Compute Sanitizer (debug build) ==
 ========= COMPUTE-SANITIZER
-GPU: NVIDIA B200 (sm_100)
+GPU: NVIDIA B200
 N=1000 threadsPerBlock=256 numBlocks=4
 PASS N=1000
 ========= ERROR SUMMARY: 0 errors
 ========= COMPUTE-SANITIZER
-GPU: NVIDIA B200 (sm_100)
+GPU: NVIDIA B200
 N=257 threadsPerBlock=256 numBlocks=2
 PASS N=257
 ========= ERROR SUMMARY: 0 errors
 
 == Timing ==
-GPU: NVIDIA B200 (sm_100)
+GPU: NVIDIA B200
 N=100000003 threadsPerBlock=256 numBlocks=390626
 PASS N=100000003
-TIMING reps=20 (avg / min, ms)
-  kernel only          :     0.3163 /     0.3153
-  GPU H2D+kernel+D2H   :   104.3926 /   101.4609
-  CPU sequential       :    90.3389 /    87.8707
-  speedup vs CPU (avg) : kernel-only 285.57x, with transfers 0.87x
-  kernel bandwidth     : 3793.3 GB/s (3 x N x 4 bytes / avg kernel time)
+Average over 20 runs:
+  kernel only:          0.3121 ms
+  GPU with transfers:   98.4177 ms
+  CPU sequential:       86.8621 ms
+  speedup (kernel only):    278.30x
+  speedup (with transfers): 0.88x
 
 overall status=0
