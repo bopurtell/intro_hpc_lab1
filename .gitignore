@@ -1,0 +1,6 @@
+vector_add
+vector_add_debug
+experiments/bug_floor_div
+experiments/bug_no_guard
+experiments/vecadd_cuda132
+experiments/core.*
