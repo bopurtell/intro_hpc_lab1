@@ -23,9 +23,7 @@ compute-sanitizer --tool memcheck ./vector_add_debug 1000
 
 ## Environment
 
-- NVIDIA B200 (compute capability 10.0), driver 580.178.04
-- CUDA 13.0 (V13.0.88), g++ 11.5.0
-- HiPerGator node c0903a-s25, 1 GPU / 4 CPU cores / 16 GB
+NVIDIA B200, driver 580.178.04, CUDA 13.0 (V13.0.88), g++ 11.5.0, on HiPerGator.
 
 ## Results
 
@@ -60,17 +58,7 @@ Speedup over the CPU is 285.6x for the kernel alone but 0.91x once the memory co
 
 ## Ceiling division and the bounds guard
 
-Each thread's index is `i = blockIdx.x * blockDim.x + threadIdx.x` (block number x block size + position in the block), so every element gets its own thread.
-
-`numBlocks = (N + 255) / 256` rounds up. Plain `N / 256` rounds down, so for N = 1000 it only launches 3 blocks (768 threads) and for N = 255 it launches 0. Rounding up means the last block can have extra threads past the end of the array, and `if (i < N)` keeps those from reading or writing out of bounds.
-
-I checked both by breaking them on purpose (`experiments/`, output in `experiments/experiments.log`):
-
-- `N / 256` with N = 1000: FAIL, `Mismatch at i=768`
-- `N / 256` with N = 255: launch error, `invalid argument`
-- no `if (i < N)` with N = 1000: still says PASS, but compute-sanitizer finds 25 out-of-bounds errors (`Invalid __global__ read ... by thread (232,0,0) in block (3,0,0)`)
-
-So a missing guard doesn't show up in the normal test; you need compute-sanitizer to catch it.
+`numBlocks = (N + 255) / 256` rounds up so every element gets a thread. Plain `N / 256` rounds down and skips the last elements (N = 1000 only gets 3 blocks, 768 threads). Rounding up can leave extra threads in the last block, so `if (i < N)` stops them from going past the end of the arrays. Without the guard the normal test still passed, but compute-sanitizer found out-of-bounds reads (`experiments/`).
 
 ## Problem encountered
 
