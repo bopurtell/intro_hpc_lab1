@@ -1,0 +1,38 @@
+== Environment ==
+Mon Dec 14 08:14:29 AM EST 2026
+login10.ufhpc
+./run_tests.sh: line 24: nvidia-smi: command not found
+./run_tests.sh: line 25: nvcc: command not found
+
+== Correctness (256 threads/block) ==
+CUDA error on line 89: cudaGetDeviceProperties(&prop, 0)
+  CUDA driver version is insufficient for CUDA runtime version
+
+CUDA error on line 89: cudaGetDeviceProperties(&prop, 0)
+  CUDA driver version is insufficient for CUDA runtime version
+
+CUDA error on line 89: cudaGetDeviceProperties(&prop, 0)
+  CUDA driver version is insufficient for CUDA runtime version
+
+CUDA error on line 89: cudaGetDeviceProperties(&prop, 0)
+  CUDA driver version is insufficient for CUDA runtime version
+
+CUDA error on line 89: cudaGetDeviceProperties(&prop, 0)
+  CUDA driver version is insufficient for CUDA runtime version
+
+CUDA error on line 89: cudaGetDeviceProperties(&prop, 0)
+  CUDA driver version is insufficient for CUDA runtime version
+
+== Invalid input (expect usage error, exit 1) ==
+usage: ./vector_add N [reps]  (N must be positive)
+exit=1
+
+== Compute Sanitizer (debug build) ==
+./run_tests.sh: line 39: compute-sanitizer: command not found
+./run_tests.sh: line 40: compute-sanitizer: command not found
+
+== Timing ==
+CUDA error on line 89: cudaGetDeviceProperties(&prop, 0)
+  CUDA driver version is insufficient for CUDA runtime version
+
+overall status=1

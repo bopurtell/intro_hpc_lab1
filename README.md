@@ -62,10 +62,8 @@ Speedup over the CPU is 285.6x for the kernel alone but 0.91x once the memory co
 
 ## Problem encountered
 
-_TODO: write this one yourself._
+Partway through the lab my GPU allocation got cancelled and I couldn't get back onto the node. Checking with `sacct` showed the job was `CANCELLED by 0`, meaning the system killed it after about an hour, not a time limit or anything I did. I requested a new allocation with `sbatch` and reconnected to it with `srun --jobid=<id> --overlap --pty bash -i`. Nothing was lost since my files are in my home directory, which every node shares, so I just rebuilt and reran the tests on the new node.
 
 ## AI use
 
-_TODO: review/edit._
-
-I used an AI coding assistant (Claude Code). It wrote the Makefile and run_tests.sh (marked AI-ASSISTED in their headers), the broken test versions in `experiments/`, and the first version of vector_add.cu based on the handout's reference code, which was then simplified and re-commented (some by hand, some by asking the AI). It also drafted this README. Everything was verified by compiling and running it on the HiPerGator B200 node above; all numbers here come from those runs.
+I used an AI coding assistant (Claude Code). It wrote the Makefile and run_tests.sh (marked AI-ASSISTED in their headers), the broken test versions in `experiments/`, and the first version of vector_add.cu based on the handout's reference code, which was then simplified and re-commented (some by hand, some by asking the AI). It also wrote this README, including the results tables and formatting, which I then cut down. Everything was verified by compiling and running it on the HiPerGator B200 node above; all numbers here come from those runs.
